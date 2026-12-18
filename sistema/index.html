@@ -18,11 +18,11 @@
     <img src="/logo.png" alt="Gráfica Superpress" />
     <p id="msg">Abrindo o sistema da gráfica…</p>
     <p style="font-size:12px;color:#64748b">O sistema só abre na rede da gráfica ou pelo Tailscale.<br>
-      Se não abrir, acesse direto: <a id="link" href="https://servidor-superpress/sistema">servidor-superpress/sistema</a></p>
+      Se não abrir, acesse direto: <a id="link" href="https://servidor-superpress:8800/sistema">servidor-superpress:8800/sistema</a></p>
   </main>
   <script>
     // Leva /sistema/... para o mesmo caminho no servidor local (rede da gráfica / Tailscale).
-    var destino = 'https://servidor-superpress' + (location.pathname.indexOf('/sistema') === 0 ? location.pathname : '/sistema') + location.search + location.hash;
+    var destino = 'https://servidor-superpress:8800' + (location.pathname.indexOf('/sistema') === 0 ? location.pathname : '/sistema') + location.search + location.hash;
     document.getElementById('link').href = destino;
     location.replace(destino);
   </script>

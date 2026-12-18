@@ -5,9 +5,12 @@
   <meta name="robots" content="noindex" />
   <title>Gráfica Superpress</title>
   <script>
-    // GitHub Pages: qualquer /sistema/... vai para o servidor local; o resto volta para a página inicial.
-    if (location.pathname.indexOf('/sistema') === 0) {
-      location.replace('https://servidor-superpress' + location.pathname + location.search + location.hash);
+    // GitHub Pages: sistema, login do Leitor e instaladores vão para o servidor local;
+    // o resto volta para a página inicial.
+    if (/^\/(sistema|conectar-leitor|instalar-|estacao\/)/.test(location.pathname)) {
+      location.replace('https://servidor-superpress:8800' + location.pathname + location.search + location.hash);
+    } else if (location.pathname.indexOf('/privacidade') === 0) {
+      location.replace('/privacy.html');
     } else {
       location.replace('/');
     }
