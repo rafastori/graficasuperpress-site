@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex" />
+  <title>Gráfica Superpress</title>
+  <script>
+    // GitHub Pages: qualquer /sistema/... vai para o servidor local; o resto volta para a página inicial.
+    if (location.pathname.indexOf('/sistema') === 0) {
+      location.replace('https://servidor-superpress' + location.pathname + location.search + location.hash);
+    } else {
+      location.replace('/');
+    }
+  </script>
+</head>
+<body></body>
+</html>
