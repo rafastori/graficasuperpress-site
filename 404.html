@@ -5,15 +5,8 @@
   <meta name="robots" content="noindex" />
   <title>Gráfica Superpress</title>
   <script>
-    // GitHub Pages: sistema, login do Leitor e instaladores vão para o servidor local;
-    // o resto volta para a página inicial.
-    if (/^\/(sistema|conectar-leitor|instalar-|estacao\/)/.test(location.pathname)) {
-      location.replace('https://servidor-superpress:8800' + location.pathname + location.search + location.hash);
-    } else if (location.pathname.indexOf('/privacidade') === 0) {
-      location.replace('/privacy.html');
-    } else {
-      location.replace('/');
-    }
+    // Só a landing page mora aqui (decisão de 19/12/2026): o sistema roda apenas na rede da gráfica / Tailscale.
+    location.replace(location.pathname.indexOf('/privacidade') === 0 ? '/privacy.html' : '/');
   </script>
 </head>
 <body></body>
